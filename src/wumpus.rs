@@ -221,13 +221,18 @@ mod tests {
         }
     }
 
-    // Update this test when `place_hazards` changes.
+    // Six different rooms, each from 1 to ROOM_COUNT.
     #[test]
     fn hazards_are_distinct() {
         for _ in 0..200 {
-            let (player, pit, bats, wumpus) = place_hazards();
-            assert!(player != pit && player != bats && player != wumpus);
-            assert!(pit != bats && pit != wumpus && bats != wumpus);
+            let (player, pits, bats, wumpus) = place_hazards();
+            let rooms = [player, pits[0], pits[1], bats[0], bats[1], wumpus];
+            for i in 0..rooms.len() {
+                assert!(rooms[i] >= 1 && rooms[i] <= ROOM_COUNT, "room {} is out of range", rooms[i]);
+                for j in (i + 1)..rooms.len() {
+                    assert_ne!(rooms[i], rooms[j], "two hazards share room {}", rooms[i]);
+                }
+            }
         }
     }
 
