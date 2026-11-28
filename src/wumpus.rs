@@ -117,8 +117,9 @@ pub fn shoot(target: u32, wumpus: u32) -> bool {
     target == wumpus
 }
 
+/// A random room from 1 to ROOM_COUNT, where the bats drop the player.
 pub fn bat_destination() -> u32 {
-    rand::rng().random_range(1..=8)
+    rand::rng().random_range(1..=ROOM_COUNT)
 }
 
 /// With probability 3/4 the Wumpus moves to a random exit; otherwise it stays.
