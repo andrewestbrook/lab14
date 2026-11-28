@@ -37,9 +37,15 @@ const CAVE: [[u32; 3]; 20] = [
     [13, 16, 19],
 ];
 
-// TODO: recursive. True if `target` appears in `values`.
-pub fn contains(_values: &[u32], _target: u32) -> bool {
-    todo!("Implement contains")
+/// True if `target` appears in `values`. Recursive: no loops.
+pub fn contains(values: &[u32], target: u32) -> bool {
+    if values.is_empty() {
+        return false; // base case: an empty list contains nothing
+    }
+    if values[0] == target {
+        return true;
+    }
+    contains(&values[1..], target) // recursive case: ask the rest of the list
 }
 
 // TODO: recursive. True if no value appears twice in `values`. Use `contains`.
