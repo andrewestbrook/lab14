@@ -236,8 +236,38 @@ mod tests {
         }
     }
 
-    // TODO: at least three tests of your own:
-    //   one for `contains` (include the empty list),
-    //   one for `all_distinct` (a list with a repeat and a list without),
-    //   one for `exits` on a known room.
+    // Written by the student.
+    #[test]
+    fn contains_handles_empty_end_and_missing() {
+        assert!(!contains(&[], 3)); // empty list
+        assert!(contains(&[7, 12, 3], 3)); // target at the end
+        assert!(contains(&[7, 12, 3], 7)); // target at the start
+        assert!(!contains(&[7, 12, 3], 5)); // target missing
+    }
+
+    #[test]
+    fn all_distinct_finds_repeats() {
+        assert!(all_distinct(&[])); // empty list
+        assert!(all_distinct(&[4])); // one item
+        assert!(!all_distinct(&[4, 9, 4])); // a repeat
+        assert!(all_distinct(&[1, 2, 3])); // no repeat
+        assert!(!all_distinct(&[1, 2, 3, 4, 5, 1])); // repeat at the end
+        assert!(!all_distinct(&[1, 2, 3, 4, 5, 5])); // repeat in the last two items
+    }
+
+    #[test]
+    fn exits_of_room_1_are_2_5_8() {
+        assert_eq!(exits(1), [2, 5, 8]);
+    }
+
+    #[test]
+    fn exits_of_room_20_are_13_16_19() {
+        assert_eq!(exits(20), [13, 16, 19]); // last row of the table, no off-by-one
+    }
+
+    #[test]
+    fn is_exit_uses_the_table() {
+        assert!(is_exit(1, 8));
+        assert!(!is_exit(1, 4)); // an exit in the old cube cave, not in the new cave
+    }
 }
