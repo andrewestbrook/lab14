@@ -116,7 +116,7 @@ pub fn wake_wumpus(wumpus: u32) -> u32 {
 
 fn read_exit(room: u32, prompt: &str) -> u32 {
     loop {
-        let target = read_int(prompt, 1, 8);
+        let target = read_int(prompt, 1, ROOM_COUNT);
         if is_exit(room, target) {
             return target;
         }
