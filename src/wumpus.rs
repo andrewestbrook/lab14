@@ -48,9 +48,15 @@ pub fn contains(values: &[u32], target: u32) -> bool {
     contains(&values[1..], target) // recursive case: ask the rest of the list
 }
 
-// TODO: recursive. True if no value appears twice in `values`. Use `contains`.
-pub fn all_distinct(_values: &[u32]) -> bool {
-    todo!("Implement all_distinct")
+/// True if no value appears twice in `values`. Recursive, using `contains`.
+pub fn all_distinct(values: &[u32]) -> bool {
+    if values.len() <= 1 {
+        return true; // base case: zero or one items have no repeats
+    }
+    if contains(&values[1..], values[0]) {
+        return false; // the first item appears again in the rest
+    }
+    all_distinct(&values[1..]) // recursive case: check the rest of the list
 }
 
 /// The three exits of `room` (1 to ROOM_COUNT), read from the CAVE table.
