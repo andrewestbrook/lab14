@@ -2,6 +2,4 @@
 
 ## Reflection (five sentences)
 
-TODO: what was easier or harder with the table than with the original `match`, and what a bug in the
-table would look like in play. Add one sentence on how the recursive `contains` differs from
-a loop that does the same job.
+The table made growing the cave from 8 to 20 rooms easy, because adding rooms only meant adding rows of data instead of writing another match arm and touching every function that pulled the tuple apart. The harder part was the room-number-to-index conversion, since the match let me write room numbers directly but the table only works if I remember that room r lives at index r - 1. A bug in the table would not crash the game; it would show up as a tunnel that only goes one way, so I could walk from room 1 to room 8 and then find no way back, or get a draft warning from a pit that is not actually next to me. With the match, a typo like that would hide inside a long block of code, but with the table the cave_is_symmetric test checks every room at once and catches it before I ever play. The recursive contains never keeps a loop counter or a found flag, because each call only looks at the first item and hands the rest of the list to a new call, while a loop would walk the same list one index at a time inside a single call.
