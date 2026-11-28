@@ -1,15 +1,11 @@
-// Hunt the Wumpus: an 8-room cube, one pit, one bat room, one Wumpus. Provided code.
-//
-// TODO (Lab 14): refactor this into a 20-room cave stored as a table, with two pits and
-// two bat rooms.
-// TODO: remove the next line once every item below is used.
-#![allow(dead_code)]
+// Hunt the Wumpus: a 20-room dodecahedron cave stored as a table, two pits, two bat rooms,
+// and one Wumpus.
 
 use crate::input::{read_int, read_line_trimmed};
 use rand::RngExt;
 use std::io::{self, Write};
 
-// Provided for Lab 14. The new cave has 20 rooms.
+// The cave has 20 rooms.
 const ROOM_COUNT: u32 = 20;
 const ARROWS: u32 = 5;
 
