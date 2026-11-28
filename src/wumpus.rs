@@ -126,12 +126,8 @@ pub fn bat_destination() -> u32 {
 pub fn wake_wumpus(wumpus: u32) -> u32 {
     let mut rng = rand::rng();
     if rng.random_range(0..4) < 3 {
-        let [a, b, c] = exits(wumpus);
-        match rng.random_range(0..3) {
-            0 => a,
-            1 => b,
-            _ => c,
-        }
+        let choices = exits(wumpus);
+        choices[rng.random_range(0..3)]
     } else {
         wumpus
     }
