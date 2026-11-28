@@ -64,15 +64,29 @@ pub fn is_exit(room: u32, target: u32) -> bool {
     contains(&exits(room), target)
 }
 
-pub fn print_warnings(room: u32, pit: u32, bats: u32, wumpus: u32) {
-    let [a, b, c] = exits(room);
-    if a == pit || b == pit || c == pit {
+/// Print a hint for each kind of hazard next to `room`. Each hint prints at most once.
+pub fn print_warnings(room: u32, pits: &[u32], bats: &[u32], wumpus: u32) {
+    let mut draft = false;
+    let mut rustling = false;
+    let mut smell = false;
+    for exit in exits(room) {
+        if contains(pits, exit) {
+            draft = true;
+        }
+        if contains(bats, exit) {
+            rustling = true;
+        }
+        if exit == wumpus {
+            smell = true;
+        }
+    }
+    if draft {
         println!("You feel a draft.");
     }
-    if a == bats || b == bats || c == bats {
+    if rustling {
         println!("You hear rustling.");
     }
-    if a == wumpus || b == wumpus || c == wumpus {
+    if smell {
         println!("You smell a Wumpus.");
     }
 }
@@ -132,7 +146,7 @@ pub fn play() {
         println!();
         let [a, b, c] = exits(player);
         println!("You are in room {player}. Exits: {a}, {b}, {c}.");
-        print_warnings(player, pit, bats, wumpus);
+        print_warnings(player, &[pit], &[bats], wumpus);
         print!("Move or shoot (m/s)? ");
         io::stdout().flush().expect("failed to flush output");
         let action = read_line_trimmed().to_ascii_lowercase();
